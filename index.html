@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <body>
+    <textarea id="corpus">Hello world! tokenizer demo.</textarea><br/>
+    <button id="train">Train</button><br/><br/>
+    <input id="text" placeholder="Text to encode"/>
+    <button id="encode">Encode</button>
+    <pre id="out"></pre>
+
+    <script src="./tokenizer.js"></script> 
+    <script>
+      // Train button
+      document.getElementById('train').onclick = () => {
+        window.Tokenizer.train(
+          [document.getElementById('corpus').value],
+          200
+        );
+        document.getElementById('out').textContent =
+          'Trained. Vocab size: ' +
+          Object.keys(window.Tokenizer.toJSON().token2id || {}).length;
+      };
+
+      // Encode button
+      document.getElementById('encode').onclick = () => {
+        const ids = window.Tokenizer.encode(
+          document.getElementById('text').value
+        );
+        document.getElementById('out').textContent =
+          'IDs: ' +
+          JSON.stringify(ids) +
+          '\nDecoded: ' +
+          window.Tokenizer.decode(ids);
+      };
+    </script>
+  </body>
+</html>
