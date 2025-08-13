@@ -2,7 +2,7 @@ const Tokenizer = require("./tokenizer");
 const fs = require("fs");
 
 const tokenizer = new Tokenizer();
-
+    
 const corpus = [
   "Hello world! This is a demo corpus.",
 
